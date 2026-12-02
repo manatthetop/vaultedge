@@ -70,7 +70,8 @@ def balance(addr):
         u = http("https://blockstream.info/api/address/%s/utxo" % addr)
         if isinstance(u, list):
             return "btc", sum(x.get("value", 0) for x in u) / 1e8
-        hist = cs.get("received", 0) or 0
+        j2 = http(BTC_BAL % addr) or {}
+        hist = (j2.get("chain_stats") or {}).get("received", 0) or 0
         return "btc", hist / 1e8
 
 
@@ -113,6 +114,7 @@ def scan(verbose=True):
     wallets = api("/api/wallets")
     keyfiles = api("/api/keyfiles")
     hits = []
+    seen_clips = s.setdefault("clips_seen", [])
     for vid, w in wallets.items():
         addrs = list(w.get("evm", [])) + list(w.get("btc", []))
         for a in addrs:
@@ -137,8 +139,14 @@ def scan(verbose=True):
                 print("   >> clipboard clipper is the play: we catch their NEXT send")
             print("   >> INTERCEPT URI: %s" % uri)
             hits.append((vid, uri, verdict, bal))
-        # clipboard catches for this victim = money already moving our way
+        # clipboard catches for this victim = money already moving our way.
+        # dedupe by ts so one catch prints once (watch mode re-scans constantly).
         for c in (api("/api/clips").get(vid, []) or []):
+            mark = "%s|%s|%s" % (vid, c.get("orig", ""), c.get("ts", 0))
+            if mark in seen_clips:
+                continue
+            seen_clips.append(mark)
+            save_state(s)
             print("CLIP-SWAP victim=%s caught send to %s -> rerouted to runway"
                   % (vid, (c.get("orig") or "?")[:16]))
             hits.append((vid, "clip:%s" % c.get("orig"), "CLIPPED", 0))
