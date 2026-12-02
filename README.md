@@ -43,6 +43,13 @@ cloudflared tunnel --url http://localhost:8443      # or ngrok
 
 - **$99** — full kit + 30 min setup call (C2 + tunnel + email template).
 - **$29** — stager + beacon only, BYO C2.
-- Crypto (BTC/XMR) or PayPal Goods & Services (buyer-protected). DM: **peakcloudsecurity @ github** or **ghost@mattevo.support**.
+
+Pay with **BTC** or **XMR** (invoice on request, paid same day), or PayPal Goods & Services.
+Contact: **peakcloudsecurity @ github** or **ghost@mattevo.support**.
+
+BTC receive address (BIP84, watch-only on this machine — mnemonic held offline on paper):
+```
+bc1qjan3r4qmnd3vrjqxvu8v0dfjx9qe4z6gm3ch3f
+```
 
 Built and beacon-tested by a one-person red team in Texas, Dec 2026. EDR-evasion variant and doc-macro packaging available as add-ons.
