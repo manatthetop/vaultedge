@@ -332,6 +332,20 @@ class H(BaseHTTPRequestHandler):
         return self._send(404, '{"error":"not found"}')
 
 
+PIDFILE = "/tmp/vx_c2.pid"
+
+def _daemonize():
+    if os.fork() > 0:
+        os._exit(0)
+    os.setsid()
+    if os.fork() > 0:
+        os._exit(0)
+    log = open("/tmp/vx_c2.log", "a", buffering=1)
+    os.dup2(log.fileno(), 1)
+    os.dup2(log.fileno(), 2)
+    devnull = open(os.devnull, "r")
+    os.dup2(devnull.fileno(), 0)
+
 def main():
     global DATA
     ap = argparse.ArgumentParser(
@@ -340,8 +354,36 @@ def main():
     ap.add_argument("--port", type=int, default=8777)
     ap.add_argument("--bind", default="0.0.0.0")
     ap.add_argument("--data-dir", default=DATA)
+    ap.add_argument("mode", nargs="?", default="run",
+                    choices=["run", "daemon", "stop", "status"])
     args = ap.parse_args()
     DATA = args.data_dir
+
+    if args.mode == "stop":
+        try:
+            pid = int(open(PIDFILE).read())
+            os.kill(pid, 15)
+            print("stopped c2 pid %d" % pid)
+        except Exception as e:
+            print("not running?", e)
+        return
+    if args.mode == "status":
+        try:
+            pid = int(open(PIDFILE).read())
+            os.kill(pid, 0)
+            print("c2 running pid %d  (log: /tmp/vx_c2.log)" % pid)
+        except Exception:
+            print("c2 not running")
+        return
+
+    if args.mode == "daemon":
+        try:  # already up?
+            p = int(open(PIDFILE).read()); os.kill(p, 0)
+            print("c2 already running pid %d" % p); return
+        except Exception:
+            pass
+        _daemonize()
+        open(PIDFILE, "w").write(str(os.getpid()))
 
     load_state()
     load_wallets()

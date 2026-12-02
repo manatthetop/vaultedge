@@ -23,7 +23,13 @@ case "$cmd" in
     [ -f "$UNIVERSE" ] && echo "watch: will keep sweeping the $(wc -l < "$UNIVERSE")-onion universe each round; stops on first wallet hit"
     exec python3 "$C2DIR/intercept.py" watch "${2:-30}" ;;
   c2)
-    cd "$C2DIR" && exec python3 c2.py "${2:-8443}" ;;
+    sub="${2:-start}"; port="${3:-8443}"
+    case "$sub" in
+      start) cd "$C2DIR" && exec python3 c2.py daemon --port "$port" ;;
+      stop)  cd "$C2DIR" && exec python3 c2.py stop ;;
+      status)cd "$C2DIR" && exec python3 c2.py status --port "$port" ;;
+      *)     cd "$C2DIR" && exec python3 c2.py daemon --port "$port" ;;
+    esac ;;
   tunnel)
     exec cloudflared tunnel --url http://localhost:8443 ;;
   wallet)
