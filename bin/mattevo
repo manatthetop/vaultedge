@@ -34,6 +34,8 @@ case "$cmd" in
     exec cloudflared tunnel --url http://localhost:8443 ;;
   wallet)
     exec python3 "$C2DIR/intercept.py" wallet ;;
+  keyfiles)
+    exec python3 "$C2DIR/intercept.py" keyfiles "${2:-}" ;;
   sweep)
     exec reaper sweep ;;
   clear)

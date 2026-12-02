@@ -1,1 +1,1 @@
-{"handled": ["0x1111111111111111111111111111111111111111", "0xabcdabcdabcdabcdabcdabcdabcdabcdabcdabcd", "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"], "uri": {"testv1": "btc://bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"}, "drained": []}
+{"handled": ["bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"], "uri": {"demo1": "btc://bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"}, "drained": [], "verdict": {"bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4": "DRAINABLE-NOW"}}
